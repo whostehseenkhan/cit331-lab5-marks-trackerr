@@ -1,6 +1,9 @@
 function show(label, value) {
   const output = document.getElementById("out");
-  output.textContent += `${label}: ${value}\n`;
+  const displayValue = value !== null && typeof value === "object"
+    ? JSON.stringify(value)
+    : value;
+  output.textContent += `${label}: ${displayValue}\n`;
 }
 
 // Section A: Function forms
@@ -83,3 +86,80 @@ show("D1", "synchronous start");
 repeat(2, (index) => show(`D${index + 1}`, `repeat callback ${index}`));
 setTimeout(() => show("D5", "runs after 1000ms"), 1000);
 show("D4", "synchronous code after scheduling the timer");
+
+// Section E: Objects
+const record = {
+  id: 1,
+  course: "CIT331",
+  type: "Quiz",
+  obtained: 8,
+  total: 10,
+  tags: ["web"],
+  meta: { room: "Lab 2" }
+};
+
+show("E1", record.course);
+record.obtained = 9;
+record.date = "2026-11-02";
+delete record.tags;
+show("E2", record);
+
+const key = "type";
+show("E3", record[key]);
+show("E4", "tags" in record);
+
+// Section F: Methods and this
+const student = {
+  name: "Ayesha",
+  marks: [],
+  addMark(mark) {
+    this.marks.push(mark);
+    return this;
+  },
+  average() {
+    return this.marks.reduce((sum, mark) => sum + mark, 0) / this.marks.length;
+  }
+};
+
+student.addMark(80).addMark(90);
+show("F1", student.average());
+
+const broken = {
+  label: "arrow",
+  read: () => this.label
+};
+
+show("F2", broken.read());
+
+// Section G: Destructuring and spread
+const { course, obtained: got, remark = "none" } = record;
+show("G1", { course, got, remark });
+
+const copy = { ...record, obtained: 10 };
+show("G2", copy);
+
+const same = record;
+same.obtained = 1;
+show("G3", same);
+
+// Section H: Optional chaining and nullish coalescing
+show("H1", record.meta?.room);
+show("H2", record.owner?.name);
+show("H3", 0 || "default");
+show("H4", 0 ?? "default");
+
+// Section I: JSON
+const text = JSON.stringify(record);
+show("I1", text);
+
+const parsed = JSON.parse(text);
+show("I2", parsed);
+
+try {
+  JSON.parse("{'bad': 1}");
+} catch (error) {
+  show("I3", error.name);
+}
+
+const prices = { tea: 120, coffee: 250 };
+show("I4", Object.entries(prices));
