@@ -27,3 +27,7 @@ Calling a `const` arrow function such as `isPass` before its declaration throws 
 3. `??` is better when values such as `0`, `false`, or an empty string should be kept, since it uses the fallback only for `null` or `undefined`. `||` uses the fallback for any falsy value.
 4. `JSON.parse` produces a `SyntaxError` for the invalid JSON text with single-quoted property names.
 5. `JSON.stringify` converts an object into a text string that `localStorage` can store. After reading that string back, `JSON.parse` converts it into a JavaScript value again.
+
+## Sorting
+
+`visibleRecords()` sorts a `[...records]` copy so changing the display order never mutates the original records array.
