@@ -124,6 +124,64 @@ sortSelect.addEventListener("change", () => {
 
 // ===== TASK 5: form code goes below this line =====
 
+const form = document.getElementById("record-form");
+const formMessage = document.getElementById("form-message");
+const fields = {
+  course: form.elements.course,
+  type: form.elements.type,
+  obtained: form.elements.obtained,
+  total: form.elements.total,
+  date: form.elements.date
+};
+
+function showError(field, message) {
+  document.getElementById(`${field.name}-error`).textContent = message;
+  field.setAttribute("aria-invalid", message ? "true" : "false");
+}
+
+function nextId() {
+  return records.reduce((maximum, record) => Math.max(maximum, record.id), 0) + 1;
+}
+
+Object.values(fields).forEach((field) => {
+  field.addEventListener("blur", () => {
+    const message = rules[field.name](field.value);
+    showError(field, message);
+  });
+});
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  formMessage.textContent = "";
+
+  const data = Object.fromEntries(new FormData(form));
+  const errors = validateRecord(data);
+
+  Object.values(fields).forEach((field) => {
+    showError(field, errors[field.name] || "");
+  });
+
+  const firstInvalidField = Object.values(fields).find((field) => errors[field.name]);
+  if (firstInvalidField) {
+    firstInvalidField.focus();
+    return;
+  }
+
+  records.push({
+    id: nextId(),
+    course: data.course.trim().toUpperCase(),
+    type: data.type,
+    obtained: Number(data.obtained),
+    total: Number(data.total),
+    date: data.date
+  });
+
+  form.reset();
+  Object.values(fields).forEach((field) => showError(field, ""));
+  formMessage.textContent = "Record added.";
+  render();
+});
+
 // ===== TASK 6: storage and data tools go below this line =====
 
 render();

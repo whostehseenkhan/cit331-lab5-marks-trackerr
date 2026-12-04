@@ -31,3 +31,7 @@ Calling a `const` arrow function such as `isPass` before its declaration throws 
 ## Sorting
 
 `visibleRecords()` sorts a `[...records]` copy so changing the display order never mutates the original records array.
+
+## Validation
+
+The `^` and `$` anchors require the entire course string to match the code pattern, rejecting extra characters before or after a valid code such as `123CIT331` or `CIT3315`.
