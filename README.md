@@ -20,4 +20,4 @@ A simple project for practicing JavaScript functions while tracking and analyzin
 Name: Tehseen Ullah khan 
 Roll No: F25-ADPCS-0007
 
-Live site: [https://YOUR-USERNAME.github.io/cit331-lab5-marks-tracker/](https://YOUR-USERNAME.github.io/cit331-lab5-marks-tracker/)
+Live site: [https://whostehseenkhan.github.io/cit331-lab5-marks-tracker/](https://YOUR-USERNAME.github.io/cit331-lab5-marks-tracker/)
