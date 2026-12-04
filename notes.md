@@ -35,3 +35,18 @@ Calling a `const` arrow function such as `isPass` before its declaration throws 
 ## Validation
 
 The `^` and `$` anchors require the entire course string to match the code pattern, rejecting extra characters before or after a valid code such as `123CIT331` or `CIT3315`.
+
+## Bug log (Task 7)
+
+| # | Symptom (what I saw) | Cause | Fix |
+|---|---|---|---|
+| 1 | `double` did not produce the doubled value. | The expression was inside a block without a `return`. | Return `n * 2` directly. |
+| 2 | Numbers such as `10` and `9` appeared in the wrong order. | The default sort compares values as strings. | Supply a numeric comparator, `(a, b) => a - b`. |
+| 3 | A score of exactly 50% was marked as failing. | The pass check used `>` instead of `>=`. | Include the threshold with `percentage >= 50`. |
+| 4 | `total` produced an undefined/invalid result after the final item. | The loop continued one position beyond the last array index. | Use `i < numbers.length` as the loop condition. |
+| 5 | The average failed on an empty list or could not sum from zero. | The empty case was not handled and `reduce` had no initial value. | Return `0` for an empty array and use `0` as the reducer's initial value. |
+| 6 | The requested ID was not removed reliably. | The filter predicate assigned an ID instead of comparing it. | Keep items whose IDs differ with `item.id !== id`. |
+| 7 | `cheapNames` returned no useful list of names. | `forEach` does not return a transformed array. | Filter cheap items and map them to `item.name`. |
+| 8 | Updating marks also changed the original record. | The code reused and mutated the original object. | Return a new object with spread and the updated `obtained` value. |
+| 9 | Invalid JSON stopped the function with an exception. | `JSON.parse` was called without handling parse errors. | Catch the parse error and return an empty array. |
+| 10 | A code like `CIT3315` was accepted. | The regular expression matched a valid code prefix only. | Anchor the pattern with `^` and `$` so the full string must match. |
